@@ -1,0 +1,9 @@
+# Write leases: runtime state for one run, never a record.
+.claude/leases/*.json
+
+# Machine-local settings and runtime files
+.claude/settings.local.json
+__pycache__/
+*.pyc
+.env
+node_modules/

@@ -1,0 +1,201 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.claude/checks/frontmatter.sh)",
+      "Bash(.claude/checks/hooks-refuse.sh)",
+      "Bash(cd:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh api repos/:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(rg:*)",
+      "Bash(grep:*)",
+      "Bash(sed:*)",
+      "Bash(find:*)",
+      "Bash(awk:*)",
+      "Bash(wc:*)",
+      "Bash(diff:*)",
+      "Bash(date:*)",
+      "Bash(echo:*)",
+      "Bash(mkdir:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git fetch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git pull:*)",
+      "Bash(git push:*)",
+      "Bash(git mv:*)",
+      "Bash(git switch:*)",
+      "Read",
+      "Grep",
+      "Glob",
+      "Write",
+      "Edit",
+      "Agent",
+      "mcp__claude_ai_Google_Calendar__list_events",
+      "mcp__claude_ai_Google_Calendar__list_calendars",
+      "mcp__claude_ai_Google_Calendar__search_events",
+      "mcp__claude_ai_Google_Calendar__create_event"
+    ],
+    "ask": [
+      "Bash(git push --force*)",
+      "Bash(gh extension:*)",
+      "Bash(gh auth:*)",
+      "Bash(gh alias:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh repo:*)",
+      "Bash(git push -f *)",
+      "Bash(python3:*)",
+      "Bash(sed -i*)",
+      "Bash(find * -delete*)",
+      "Bash(find * -exec*)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(git rm *)",
+      "Bash(git checkout *)",
+      "Bash(git restore *)",
+      "Bash(sudo *)",
+      "Bash(su *)",
+      "Bash(doas *)",
+      "Bash(rm *)",
+      "Bash(rmdir *)",
+      "Bash(shred *)",
+      "Bash(mv /* *)",
+      "Bash(apt *)",
+      "Bash(apt-get *)",
+      "Bash(dpkg *)",
+      "Bash(snap *)",
+      "Bash(yum *)",
+      "Bash(dnf *)",
+      "Bash(pacman *)",
+      "Bash(brew *)",
+      "Bash(pip install *)",
+      "Bash(pip3 install *)",
+      "Bash(pipx install *)",
+      "Bash(npm install -g *)",
+      "Bash(npm i -g *)",
+      "Bash(npm uninstall *)",
+      "Bash(npm publish *)",
+      "Bash(systemctl *)",
+      "Bash(service *)",
+      "Bash(crontab *)",
+      "Bash(chmod -R *)",
+      "Bash(chown -R *)",
+      "Bash(useradd *)",
+      "Bash(userdel *)",
+      "Bash(passwd *)",
+      "Bash(ssh-keygen *)",
+      "Bash(shutdown *)",
+      "Bash(reboot *)",
+      "Bash(halt *)",
+      "Bash(kill *)",
+      "Bash(pkill *)",
+      "Bash(iptables *)",
+      "Bash(ufw *)",
+      "Bash(curl * | sh)",
+      "Bash(curl * | bash)",
+      "Bash(wget * | sh)",
+      "Bash(wget * | bash)",
+      "Bash(git reset --hard *)",
+      "Bash(claude mcp remove *)"
+    ],
+    "deny": [
+      "AskUserQuestion",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(mkfs*)",
+      "Bash(dd if=* of=/dev/*)",
+      "Edit(~/.claude/**)",
+      "Edit(/.claude/settings*.json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "WebFetch|WebSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/web-door.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/lease.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/turn-recorder.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/local-time.sh"
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/keyboard-door.sh"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anti-drift.sh\""
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anti-drift.sh\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/turn-recorder.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/records-committed.sh\""
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/turn-recorder.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

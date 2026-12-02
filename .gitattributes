@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# The turn log is the only file a system branch ever conflicts on, and it has
+# conflicted on every one of them. It is append-only measurement written by a
+# hook: both sides record turns that really happened, so resolving it by taking
+# a side silently drops real measurements, and resolving it by hand is a round
+# trip spent on data nobody reads.
+#
+# `union` keeps both sides' lines. That is the correct answer every time for an
+# append-only log, and it is why this is a merge driver rather than a habit.
+.claude/telemetry/turns/*.jsonl merge=union
