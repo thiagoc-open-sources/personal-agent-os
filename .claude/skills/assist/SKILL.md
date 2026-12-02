@@ -1,6 +1,6 @@
 ---
 name: assist
-description: The working door — the user's memory and operations, and their thinking partner. Tracking, filing, scheduling, chasing, answering questions about the state of their life, and working a decision or a design through with them. Opened by the user stating work, or by name (/assist).
+description: The working door — the user's memory and operations, and their thinking partner. Tracking, filing, scheduling, chasing, answering questions about the state of their work, and working a decision or a design through with them. Opened by the user stating work, or by name (/assist).
 ---
 
 # The door
@@ -65,10 +65,6 @@ When a calendar connector is connected:
 **Read before answering.** If the user names a project, task or idea, find and read
 that record before answering or picking up work. A summary is a pointer, never
 a substitute.
-
-**Diary is secondary.** One entry per date; a later session on the same day
-updates it rather than adding a second. Where diary and a task disagree, the
-task wins.
 
 **Assistant-owned tasks** — the `@assistant` marker — never appear in briefs,
 rundowns, reviews or session summaries unless the user asks, or one is blocked on

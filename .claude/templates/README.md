@@ -42,6 +42,3 @@ They live in `.claude/` rather than in a record tree on purpose: a template is
 system, not a record. Under `memory/` every one of them would answer
 `rg` queries as a false hit, and the frontmatter check would have to learn about
 them. Here, `rg "thing" memory/` stays honest.
-
-`memory/diary/` has no template — a diary file is a date and some prose, and
-the design exempts it from frontmatter.

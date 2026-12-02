@@ -43,8 +43,8 @@ justified a choice). These were produced by the very system being audited —
 "already decided" means it passed the system's own bar, not that the bar was
 right.
 
-**Treated as true:** tasks, the diary, contacts and projects — records of what
-actually happened or was decided about the user's life. These aren't proposals
+**Treated as true:** tasks, contacts and projects — records of what
+actually happened or was decided about the user's work. These aren't proposals
 about the OS; don't second-guess them here.
 
 ## 3 — Work the debug backlog

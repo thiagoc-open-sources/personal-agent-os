@@ -40,8 +40,6 @@ CASES = [
      "---\naliases: [x]\nupdated:\n---\n", True, "empty 'updated:'"),
     ("block-style aliases pass", "documents/ok.md",
      "---\naliases:\n  - a thing\n  - another\nupdated: 2026-08-28\n---\n", False, None),
-    ("diary is exempt — reached by date, not by alias", "diary/2026-08-28.md",
-     "# no frontmatter, on purpose\n", False, None),
     ("tasks.md is exempt — lines, not a record", "tasks.md",
      "# Tasks\n\n- [ ] a line\n", False, None),
     ("a deeply nested record is still reached", "projects/deep/nested/bad.md",

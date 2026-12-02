@@ -2,62 +2,142 @@
 
 Hi there 👋
 
-This is a small operating system for your life, built on Claude Code. It's just
-a Git repository full of plain Markdown, plus a few hooks and skills, that turns
-Claude into an assistant who **remembers what you committed to, keeps your
-records tidy, and helps you think a problem through**, so you don't have to hold
-all your open loops in your head.
+**Personal OS turns Claude Code into an assistant that remembers your work, and stays sharp however long you work with it.**
 
-It's built around one idea: **the repository is the system.** Everything the
-assistant knows is a file you can read, search and `git log`. If your laptop
-dies, you lose a laptop, not a memory.
+Most AI assistants fail the same way: the longer you talk, the blurrier they get.
+Details fall out of the window, old decisions get quietly contradicted, and you
+can't tell what the assistant is actually relying on. This OS is built around
+that problem. Your project knowledge lives in plain files you can read, a small
+team of specialised assistants splits the work so no single conversation gets
+overloaded, and every long task leaves a handoff note, so a fresh session can
+pick up exactly where you stopped.
 
-## The problem
+You talk to one assistant. It files what you decide, keeps your tasks and
+projects straight, and thinks problems through with you. Behind it, other
+assistants read your records, research the web or do bulk jobs, each locked into
+only the access it needs.
 
-Chat assistants forget. You explain your situation on Monday and re-explain it
-on Friday. Notes apps remember, but nobody files into them at 11pm when
-something comes up. And the more an assistant "remembers" inside a long chat,
-the worse it gets: the context fills up, details blur, and you can't tell what
-it's actually relying on.
+> ### Built for work and development, not for your personal life
+>
+> This OS is designed to **organise work and development**: projects, designs,
+> decisions, tasks, research and the people involved in them. It is **not** meant
+> to hold personal data.
+>
+> The assistant is a cloud model. Whenever it reads one of your records, that
+> content travels to the model provider's servers as part of the conversation,
+> and so does anything you type. Treat it like any other cloud AI tool:
+>
+> - Keep to work and development material.
+> - Don't store passwords, API keys, health, financial or identity details.
+> - Don't put in anything your employer or clients don't allow you to share with
+>   an AI service. Check your provider's data terms and your employer's policy.
+> - Keep your copy of the repository **private**.
 
-## What it does
+## The idea in three pillars
 
-- **Captures as things come up.** Say "I'll send that on Thursday" and it
-  becomes a task. Say how you slept and it goes in your diary, in your own
-  words. Mention a person and they get a contact record. No questions asked,
-  nothing batched for the end of the day.
-- **Keeps everything findable.** Records are small Markdown files with a bit of
-  frontmatter (`aliases`, `updated`) so a plain `rg` finds them by the words you
-  actually use. A check refuses to commit a record that couldn't be found again.
-- **Carries long work across sessions.** Anything that outlives one reply
-  (a design, a learning plan, a multi-step project) is a *live thread* with a
-  short "Resuming" note. Close the laptop mid-thought, come back next week, and
-  the assistant picks up from that note instead of re-reading everything.
-- **Thinks with you.** `/assist` is the one door for filing, planning and
-  working through a decision. A few skills (design a project, review or prune a
-  design, teach me something, audit the OS itself) give that thinking a shape.
-- **Commits for you.** At the end of every turn a hook runs the check, commits
-  what changed and pushes it to `main`. You never run a "save" step.
+1. **Memory lives in files, not in chat.** Everything the assistant knows is a
+   small Markdown file in your repository. You can read it, search it, review it
+   in a pull request and `git log` it. If your laptop dies, you lose a laptop,
+   not your project knowledge.
+2. **Work is split across assistants.** One assistant talks to you and writes
+   your records. Others read, research or run long jobs in the background, and
+   report back only what you need.
+3. **Context is treated as a budget.** The whole system is designed around the
+   fact that a conversation can only hold so much, and that it can end or be
+   compacted without warning.
 
-## How it's put together
+## How it deals with context
 
+This is the part I'm proudest of. None of these ideas is complicated, but
+together they are why a long working relationship with the assistant doesn't
+degrade.
+
+- **Handoffs are written as you go, not at the end.** Anything that outlives one
+  reply (a design, a migration, a learning plan) is a *live thread*. It keeps a
+  short "Resuming" note with four things: what's being worked, what's settled,
+  the one open question, and how you like to work on this. The note is rewritten
+  whenever the work moves, because a session can end or be compacted without
+  warning, so the handoff can't wait for a tidy ending. A fresh session reads that
+  note and nothing else.
+- **`/clear` is the boundary, not compaction.** Compaction is expensive and
+  lossy. Starting fresh is cheap here, because the state lives in your records.
+  The one thing an empty context can't know is the state of the repository, so a
+  start-up hook reports it: which branch you're on, what's uncommitted, what
+  hasn't been pushed. If a compaction does happen, another hook restates what
+  the session was for and what you actually asked, oldest first. It states facts
+  and never gives instructions.
+- **No index, no database.** Records carry the words *you* use for them (their
+  aliases), and a plain text search finds them. When a search misses a record
+  that exists, the missed word is added to that record, so the lookup improves
+  with use.
+- **Working documents are temporary.** When a design is built or a piece of
+  research has done its job, it *folds*: its decisions, each with a one-line
+  reason, move onto the project's permanent record, and the working document goes
+  to `archive/`. What you're working on stays small, and the *why* stays
+  searchable.
+- **Records are organised by subject, never by event.** A new fact rewrites its
+  entry instead of adding a line to a growing log, and a claim that turned out
+  false is deleted, not struck through. A record that can only grow is how
+  context rots.
+- **Replies carry one open thing at a time.** The assistant puts your next action
+  in the reply, and anything else goes in a record. Two unresolved decisions in
+  one message counts as a mistake.
+
+## The cast: how the assistants work together
+
+```mermaid
+flowchart LR
+  You([You]) --> Main["Main assistant<br/>talks to you, writes your records"]
+  Main --> R["retrieval<br/>reads your files, no internet"]
+  Main --> W["researcher<br/>reaches the web, can't open a file"]
+  Main --> E["executor<br/>bulk jobs, can run in the background"]
 ```
-CLAUDE.md      the kernel: the rules the assistant always follows
-doors/         the file a session receives at start (greeting, reply style)
-.claude/       skills, three assistants, hooks, checks, record templates
-memory/        your records: profile, tasks, diary, projects, documents
-archive/       finished or superseded records, kept for "why did we..."
-```
 
-**The kernel** (`CLAUDE.md`) is short on purpose. It says what gets captured and
-when, where each kind of record lives, how long-running work is handled, what
-needs your confirmation first, and when to stay quiet.
+- **The main assistant** is the only one that talks to you and the only one that
+  decides what gets filed. It does the work that depends on your words and your
+  picks.
+- **`retrieval`** reads across many of your own records and returns findings. It
+  has no web access.
+- **`researcher`** reaches the web and returns findings. It can't open any of your
+  files.
+- **`executor`** carries out a defined job that needs no decisions from you
+  mid-run, such as renaming across twenty records, sweeping aliases or archiving.
 
-**Three assistants**, split so a web page can never tamper with your records:
+A few rules make this work well:
 
-- `retrieval` reads across your own files and cannot touch the internet.
-- `researcher` reaches the web and cannot open a file.
-- `executor` does a defined job that needs no decisions from you mid-run.
+- **The split is a security boundary.** A web page is untrusted text. If the
+  assistant that reads pages could also open your files, a poisoned page could
+  reach everything. So the one that reads the web can't read your records, and
+  the one that reads your records can't reach the web. A job that needs both is
+  two jobs, joined by the main assistant.
+- **Only findings come back.** A helper returns a short result instead of its
+  whole working, so your main conversation stays lean.
+- **Delegate the tail, never the floor.** Long reads, research and mechanical
+  sweeps go out. Captures, lookups and anything drawn from your own words stay in
+  the main session, because that's where fidelity matters.
+- **Background writers take a lease.** Before an assistant starts writing in the
+  background, it claims the exact files it owns, and nothing else may write them,
+  the main session included. That stops two writers silently overwriting each
+  other.
+
+## A day with it
+
+1. You type `/start`. It loads your task list and names any open threads, one
+   line each, without reading them.
+2. Mid-conversation you say "I'll review the auth PR on Thursday". It becomes a
+   task line, with no question asked. If you give a day and a time and have
+   connected a calendar, it checks the day first so it never double-books.
+3. You spend three sessions designing a migration. Each time the thread's
+   "Resuming" note is rewritten as things get decided, and you pick the thread up
+   from that note, not from a pile of old chat.
+4. You `/clear` between pieces of work. It costs you nothing, because the next
+   session starts from the repository state and the records.
+5. You ask for a sweep across forty records. `retrieval` reads them and reports,
+   and your main conversation only receives the findings.
+6. At the end of every turn a hook checks that every record can be found again,
+   commits what changed and pushes it to `main`. There's no save step.
+7. When the migration ships, the design folds into the project's permanent
+   record and moves to the archive.
 
 ## What's enforced, and what's only advice
 
@@ -71,18 +151,37 @@ nothing that can refuse is just a suggestion with a loud voice.
   was rejected and *every guard below is off*. The assistant is told to say so.
 - A **web door**: only the `researcher` assistant can fetch web pages.
 - A **write lease**: a background assistant that has been handed some files
-  blocks everyone else (the main session included) from writing to them.
+  blocks everyone else from writing them.
 - A **stop hook** runs the record check, then commits and pushes `memory/` and
   `archive/` to `main`. A record that couldn't be found again is never committed.
-- An **anti-drift hook** re-orients a session after a compaction or `/clear`:
-  what branch you're on, what's uncommitted, what you actually asked for.
-- `AskUserQuestion` is denied, plus a few obviously destructive shell commands,
-  and edits to the assistant's own guard config.
+- An **anti-drift hook** re-orients a session after a compaction or `/clear`.
+- `AskUserQuestion` is denied, plus a few clearly destructive shell commands and
+  edits to the assistant's own guard config.
 
 **Advice, written down in the kernel:** how to word captures, when to ask you a
 question, what needs a yes before it runs (sending messages, spending money,
 deleting, anything that keeps a record somewhere else), and how to behave when a
 tool refuses. Nothing intercepts those. They're instructions Claude follows.
+
+## What's in the repository
+
+```
+CLAUDE.md      the kernel: the rules the assistant always follows
+doors/         the file a session receives at start (greeting, reply style)
+.claude/       skills, the three assistants, hooks, checks, record templates
+memory/        your records: profile, tasks, projects, documents
+archive/       finished or superseded records, kept for "why did we..."
+```
+
+**The kernel** (`CLAUDE.md`) is short on purpose. It says what gets captured and
+when, where each kind of record lives, how long-running work is handled, what
+needs your confirmation first, and when to stay quiet.
+
+**Skills** give common kinds of thinking a shape: `/assist` is the one door for
+filing, planning and working through a decision. `/start` and `/close` open and
+close a session. There are also skills for designing a project, reviewing or
+pruning a design, learning a subject, auditing the OS itself (`/debug`) and
+flagging something that looked wrong (`/flag`).
 
 ## Getting started
 
@@ -92,8 +191,7 @@ smooth paths. On Windows, use WSL or Git Bash: the hook test suite doesn't run
 natively on Windows.
 
 1. **Use this template** (or clone it) and push it to a **private** repository.
-   It's where your life goes, so keep it private. The stop hook pushes to
-   `main`, so the assistant needs push access there.
+   The stop hook pushes to `main`, so the assistant needs push access there.
 2. **Fill in `memory/profile.md`**: your name, the language you want answers in
    and your timezone. The assistant greets you by that name.
 3. **Optional: set your timezone for the hooks** with an environment variable,
@@ -105,7 +203,7 @@ natively on Windows.
 5. Type `/start` any time to load your tasks and open threads, and `/close` when
    you're wrapping up.
 
-To check the hooks yourself (this is the one test script worth running once):
+To check the hooks yourself (the one test script worth running once):
 
 ```bash
 bash .claude/checks/hooks-refuse.sh
@@ -114,11 +212,8 @@ bash .claude/checks/hooks-refuse.sh
 ### Optional extras
 
 - **A calendar.** If you connect a calendar connector, the assistant files
-  dated tasks there too, after checking the day first so it never double-books.
-  Without one, that part just stays off.
-- **A nightly diary routine.** A scheduled routine can assemble "what the day
-  contained" from your commits. Without one, that half of the diary stays blank
-  (the "how I felt" half is always your own words).
+  dated tasks there too, after checking the day first. Without one, that part
+  just stays off.
 
 ## Make it yours
 

@@ -43,7 +43,7 @@ work around it with anything else you hold.
 ## Where things are
 
 - `memory/` — **everything**: every anchor (areas, projects, contacts), every
-  record that has settled, `tasks.md`, the diary, references, and designs still
+  record that has settled, `tasks.md`, references, and designs still
   being worked. This is where an answer about the user, a project or a person
   lives.
 - **`rg "thing" memory/` is the everyday lookup.**

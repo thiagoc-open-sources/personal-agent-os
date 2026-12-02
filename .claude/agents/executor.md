@@ -36,11 +36,11 @@ the rule is the list.
 ## How records work here
 
 - **`memory/` holds every record** — the anchors, everything settled,
-  `tasks.md`, the diary, references, designs being worked. `archive/` is
+  `tasks.md`, references, designs being worked. `archive/` is
   superseded. **Superseding is `git mv` into `archive/`**, never a status field
   left behind.
 - **Every record opens with `---` on line 1** and carries `aliases` and
-  `updated`. `memory/diary/` and `memory/tasks.md` are the only exemptions.
+  `updated`. `memory/tasks.md` is the only exemption.
   Templates are in `.claude/templates/`. `.claude/checks/frontmatter.sh` is not
   yours to run — it is chained onto the commit by whoever dispatched you.
 - **Set `updated:`** on anything you touch.

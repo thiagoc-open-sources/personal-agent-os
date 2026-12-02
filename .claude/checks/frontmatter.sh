@@ -34,12 +34,8 @@
 # test suite's scratch tree resolves against its own siblings and never against
 # the real one.
 #
-# Exempt by design, and the same exemptions in every tree:
-#   <root>/diary/**   — reached by date, and the filename is the date
+# Exempt by design, and the same exemption in every tree:
 #   <root>/tasks.md   — lines, not a record
-# `memory/` has neither today; carrying the rule across means the dense tree
-# gets the same exemptions when it grows them, rather than a second set of
-# rules nobody remembers writing.
 #
 # Usage: .claude/checks/frontmatter.sh [dir ...]
 # With no arguments it checks memory/. A single directory is still
@@ -56,7 +52,7 @@ import sys
 roots = [a.rstrip("/") or "." for a in sys.argv[1:]] or ["memory"]
 
 def records(root):
-    """Every .md under root, minus the two exemptions, in a stable order."""
+    """Every .md under root, minus the one exemption, in a stable order."""
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames.sort()
         for name in sorted(filenames):
@@ -64,8 +60,7 @@ def records(root):
                 continue
             path = os.path.join(dirpath, name)
             rel = os.path.relpath(path, root)
-            first = rel.split(os.sep)[0]
-            if first == "diary" or rel == "tasks.md":
+            if rel == "tasks.md":
                 continue
             yield path
 

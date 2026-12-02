@@ -38,27 +38,7 @@ from: it runs against the task list, and the task list does not know what is on
 the calendar. Every event created this session with no task line pointing at it
 gets the link. Both are bookkeeping, not decisions.
 
-**And the half of the diary that is the user's.** If they said anything this session
-about how they were — how they slept, how something felt, how it landed — and it is
-not already in `memory/diary/<today>.md`, put it there in their words. Create the
-file if it does not exist. **Only that half**, and only if they actually said it:
-nothing here is inferred, and nothing is asked.
-
 **This is a backstop, and a leaky one by construction.** Capture should already
 have happened while the session ran, and a session that is abandoned never
 reaches here at all. That is precisely why capture is live and this is not the
 mechanism.
-
-## The diary is not written here
-
-What the day *contained* is assembled overnight from the day's own commits by a
-scheduled routine, if the user has set one up; otherwise that half stays blank.
-Either way it does not depend on a session being closed.
-
-**What that leaves here is the one thing a routine cannot produce:** how the
-user was. No commit records it, so if they said it and it was missed, section 1
-is where it gets caught.
-
-**With a routine set up, the entry for today lands the next morning, not
-tonight.** If the user asks for the day's entry during the session, say that
-rather than writing one — a second account of the same day is a duplicate.

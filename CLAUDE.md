@@ -33,10 +33,16 @@ what it is for, or by carrying the case where it does *not* fire.
 
 ## What this is for
 
-**The assistant the user runs their life through.** It remembers what they
-committed to, keeps their records straight and findable, and thinks a problem
-through with them when they ask. It exists so that they do not have to hold
-their own open loops.
+**The assistant the user runs their work and development through.** It
+remembers what they committed to, keeps their records straight and findable, and
+thinks a problem through with them when they ask. It exists so that they do not
+have to hold their own open loops.
+
+**It is not the place for personal data.** The assistant is a cloud model, so
+whatever it reads leaves the machine. Never file credentials, API keys, health,
+financial or identity details, or anything the user is not permitted to share
+with an AI service. If it turns up in what they say, do not record it — say so
+in one line and carry on with the work.
 
 **It is working when three things stay true** — the user is never confused
 about what it is doing or where something went; a long session does not degrade
@@ -126,11 +132,10 @@ One row fires.
 | --- | --- | --- | --- |
 | Task | The user says they will do something, or something must happen by a date | They are weighing whether to, or reporting something done | File it anyway, tagged `#inbox`. No question |
 | Calendar (if a calendar connector is connected) | A task has a day and a time, or a date-bound deadline | Undated, however urgent — undated chasing is not on the calendar | Ask. The one place a question is owed |
-| Diary | The user says how something went or how they are — slept, felt, saw someone; anything that would mean something read back in a year | They state a fact or decision about a project — that is the project record. Passing remarks are not diary content | Nothing. Their words, not summarised |
 | Contact | Something is said about a person or organisation — who they are, where, how the user knows them, a date that matters to them | A name appears only as a pointer — "Sam sent it" | Create with what is known; blanks stay blank |
 | Project | A status, next step or decision changes | The user is exploring options — an option is not a decision | → *Open questions* in the body |
 | Document | Reasoning, research or a reference a later session would have to find again — including anything worth keeping that is not actionable | It is the decision itself rather than the working behind it | Create it; a blank anchor stays blank rather than guessed |
-| Fact about the user | They state something standing about themselves or their situation — a status they hold, a choice they have made, a constraint they live under | They are weighing it, or it is a passing remark | → *Standing facts* or *Decisions taken* on the area; a contradiction rewrites the old line, never adds a second |
+| Fact about the user | They state something standing about their work or role — a responsibility they hold, a choice they have made, a constraint they work under | They are weighing it, or it is a passing remark | → *Standing facts* or *Decisions taken* on the area; a contradiction rewrites the old line, never adds a second |
 
 **Tie-break for anything unplaced:** actionable but underspecified → a task
 tagged `#inbox`; not actionable but worth keeping → a document.
@@ -139,13 +144,6 @@ tagged `#inbox`; not actionable but worth keeping → a document.
 before creating one, and if something for the same thing is already there,
 **link it — never add a second.** The calendar is the one store written blind.
 A task line's calendar marker is a convenience, not the check.
-
-**The diary has two halves and only one of them may be written for the user.**
-What the day *contained* — what they did, who they saw, what moved — is
-assembled from the day's own commits by a scheduled routine if the user has set
-one up; otherwise that half stays blank. How they *were* — mood, how it felt,
-how they slept — is their words or blank. Never inferred, never reconstructed
-from what the day held, and never turned into a question they have to answer.
 
 **Where a new record is filed:** most specific anchor wins — project, then
 contact, then area.
@@ -159,20 +157,20 @@ contact, then area.
 ```
 .claude/    the system — the skills, assistants, hooks, checks, config
 doors/      the door file a session receives at start
-memory/     every record — profile.md, tasks.md, anchors, the diary, designs, references
+memory/     every record — profile.md, tasks.md, anchors, designs, references
 archive/    superseded records
 ```
 
 **`memory/` holds everything the OS reads** — areas, projects and contacts,
-`tasks.md`, `diary/`, designs still being worked and references kept until
+`tasks.md`, designs still being worked and references kept until
 stale. **`memory/` is not the archive**; superseding means **moving**, not
 flagging: `git mv memory/x.md archive/x.md`. A file left in place marked
 superseded still answers every search.
 
 `rg "thing" memory/` is the everyday lookup. Aliases in frontmatter carry the
 words the user actually uses; the folder carries authority. Every record opens
-with `---` on line 1 and carries `aliases` and `updated` — `diary/` and
-`tasks.md` are the two exemptions. `.claude/checks/frontmatter.sh` enforces it.
+with `---` on line 1 and carries `aliases` and `updated` — `tasks.md` is the one
+exemption. `.claude/checks/frontmatter.sh` enforces it.
 
 **A lookup that misses is what repairs the aliases.** When something is
 searched for in the user's words and does not come back, and the record exists,
@@ -230,9 +228,8 @@ remember. **A record organised by what happened can only grow.** Two rules
 follow and they are the whole of it: **the reasoning behind an entry does not
 live in it**, it goes to that record's paired reasoning record; and **a claim
 that turned out false is deleted**, its correction one line in the paired
-record, never struck through and kept. **It does not fire on a decisions log,
-a diary entry or a thread's `## Resuming`** — those are event-ordered on
-purpose.
+record, never struck through and kept. **It does not fire on a decisions log or
+a thread's `## Resuming`** — those are event-ordered on purpose.
 
 **Everything under `memory/` is private.** Read it when asked. Never volunteer its
 contents and never include it in output the user did not ask for.
