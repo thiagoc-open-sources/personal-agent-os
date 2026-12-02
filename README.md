@@ -48,9 +48,9 @@ where you stopped.
 
 ## The idea in three pillars
 
-1. **Memory lives in files** Everything the assistant knows is a
-   small Markdown file in your repository. You can read it, search it, review it
-   in a pull request and `git log` it. If your laptop dies, you lose a laptop,
+1. **Memory lives in files.** Everything the assistant knows is a
+   small Markdown file in your repository. You can read it, search it, diff it and
+   `git log` it. If your laptop dies, you lose a laptop,
    not your project knowledge.
 2. **Work is split across assistants.** One assistant talks to you and writes
    your records. Others read, research or run long jobs in the background, and
@@ -73,9 +73,9 @@ they're why a long working relationship with the assistant doesn't degrade.
   whenever the work moves, because a session can end or be compacted without
   warning, so the handoff can't wait for a tidy ending. A fresh session reads that
   note and nothing else.
-- **`/clear` is the way** Compaction is expensive and
+- **`/clear` is the way.** Compaction is expensive and
   lossy. Starting fresh is cheap here, because the state lives in your records.
-  The one thing an empty context can't know is the state of the repository, so i've 
+  The one thing an empty context can't know is the state of the repository, so I've
   created a start-up hook for this that reports: which branch you're on, what's uncommitted,
   what hasn't been pushed. If a compaction does happen, another hook restates what
   the session was for and what you actually asked.
@@ -88,16 +88,21 @@ they're why a long working relationship with the assistant doesn't degrade.
   reason, move onto the project's permanent record, and the working document goes
   to `archive/`. What you're working on stays small, and the *why* stays
   searchable.
-- **Records are organised by subject** A new fact rewrites its
+- **Records are organised by subject.** A new fact rewrites its
   entry instead of adding a line to a growing log, and a claim that turned out
   false is deleted. A record that can only grow is how
   context rots.
 - **Replies carry one open thing at a time.** The assistant puts your next action
-  in the reply, and anything else goes in a record. 
-  Note: I designed this reply system because I realised that LLMs, after many iterations when the context grows, tend to throw a lot of compressed information
-  and all sorts of questions at you in a single reply. After a certain amount of context, it's hard for an LLM to keep the information digestible.
-  Designing a project with an assistant that throws three or four questions on different subjects at you in every reply can be really exhausting. With this reply 
-  system, the assistant shows you the information and its questions one at a time, in a structured manner.
+  in the reply, and anything else goes in a record.
+
+**Note:** I designed this reply system because I realised that LLMs, after many
+iterations when the context grows, tend to throw a lot of compressed information
+and all sorts of questions at you in a single reply. After a certain amount of
+context, it's hard for an LLM to keep the information digestible. Designing a
+project with an assistant that throws three or four questions on different
+subjects at you in every reply can be really exhausting. With this reply system,
+the assistant shows you the information and its questions one at a time, in a
+structured manner.
 
 ## The cast: how the assistants work together
 
@@ -128,7 +133,7 @@ A few rules make this work well:
   two jobs, joined by the main assistant.
 - **Only findings come back.** A helper returns a short result instead of its
   whole working, so your main conversation stays lean.
-- **Just delegate it, man** Long reads, research and mechanical
+- **Just delegate it, man.** Long reads, research and mechanical
   sweeps go out to a sub-assistant. Captures, lookups and anything drawn from your own words stay in
   the main session, because that's where fidelity matters.
 - **Background writers take a lease.** Before an assistant starts writing in the
@@ -138,11 +143,12 @@ A few rules make this work well:
 
 ## A day with it
 
-1. You type anything. It loads your task list and names any open threads, one
-   line each, without reading them.
+1. You type anything. A hello is enough: it greets you and takes whatever work
+   you bring. Your tasks and open threads are read when you ask or when the work
+   needs them. If you want the overview up front, `/start` loads it on demand.
 2. Mid-conversation you say "I'll review the auth PR on Thursday". It becomes a
    task line, with no question asked. If you give a day and a time and have
-   connected a calendar, it checks the day first so it never double-books.
+   connected a calendar, it checks the day first so it doesn't create a duplicate.
 3. You spend three sessions designing a migration. Each time the thread's
    "Resuming" note is rewritten as things get decided, and you pick the thread up
    from that note, not from a pile of old chat.
@@ -172,9 +178,9 @@ A few rules make this work well:
   edits to the assistant's own guard config.
 
 **Advice, written down in the kernel:** how to word captures, when to ask you a
-question, what needs a yes before it runs (sending messages, spending money,
-deleting, anything that keeps a record somewhere else), and how to behave when a
-tool refuses. Nothing intercepts those. They're instructions Claude follows.
+question, what needs a yes before it runs (deleting a record, sending anything to
+another person, overwriting something that can't be recovered), and how to
+behave when a tool refuses. Nothing intercepts those. They're instructions Claude follows.
 
 ## What's in the repository
 
@@ -191,8 +197,10 @@ when, where each kind of record lives, how long-running work is handled, what
 needs your confirmation first, and when to stay quiet.
 
 **Skills** give common kinds of thinking a shape: `/assist` is the one door for
-filing, planning and working through a decision. `/start` and `/close` open and
-close a session. There are also skills for designing a project, reviewing or
+filing, planning and working through a decision. `/start` and `/close` are both
+optional: `/start` loads your tasks and open threads on demand, and `/close` is
+a final check, when you wrap up, that everything got filed. Capture happens as
+you go, so neither is required. There are also skills for designing a project, reviewing or
 pruning a design, learning a subject, auditing the OS itself (`/debug`) and
 flagging something that looked wrong (`/flag`).
 
@@ -213,8 +221,9 @@ natively on Windows.
 4. **Open Claude Code in the repo** and start talking. You should see a
    local-time line at the start of the session. That's your proof the guards
    are on.
-5. Type `/start` any time to load your tasks and open threads, and `/close` when
-   you're wrapping up.
+5. Optional: type `/start` any time to load your tasks and open threads, and
+   `/close` when you're wrapping up. Neither is required, because the assistant
+   captures things as you go.
 
 To check the hooks yourself (the one test script worth running once):
 
@@ -225,8 +234,8 @@ bash .claude/checks/hooks-refuse.sh
 ### Optional extras
 
 - **A calendar.** If you connect a calendar connector, the assistant files
-  dated tasks there too, after checking the day first. Without one, that part
-  just stays off.
+  dated tasks there too, after checking the day first to avoid duplicates. Without
+  one, that part just stays off.
 
 ## Make it yours
 
