@@ -1,6 +1,6 @@
 # Personal OS
 
-Hi there 👋
+Hi there
 
 ## Why I built this
 
