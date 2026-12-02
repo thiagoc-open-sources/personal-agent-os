@@ -33,7 +33,8 @@ what it is for, or by carrying the case where it does *not* fire.
 
 ## What this is for
 
-**The assistant the user runs their work and development through.** It
+**The assistant the user runs their personal projects and development
+through, work included.** It
 remembers what they committed to, keeps their records straight and findable, and
 thinks a problem through with them when they ask. It exists so that they do not
 have to hold their own open loops.

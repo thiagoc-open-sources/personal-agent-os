@@ -2,32 +2,48 @@
 
 Hi there 👋
 
-**Personal OS turns Claude Code into an assistant that remembers your work, and stays sharp however long you work with it.**
+## Why I built this
 
-Most AI assistants fail the same way: the longer you talk, the blurrier they get.
-Details fall out of the window, old decisions get quietly contradicted, and you
-can't tell what the assistant is actually relying on. This OS is built around
-that problem. Your project knowledge lives in plain files you can read, a small
-team of specialised assistants splits the work so no single conversation gets
-overloaded, and every long task leaves a handoff note, so a fresh session can
-pick up exactly where you stopped.
+When software engineers start working with AI, they usually have to figure out
+three things on their own: how to organise their projects, how to build agents
+for specific tasks, and how to keep their data safe with these new tools. I went
+through that myself, and Personal OS is what came out of it.
+
+It's meant as a canvas. You can use it to learn how agents actually work (how
+they remember, how work gets split between them, where the guard rails sit), and
+then start customising it into your own personal assistant. One that organises
+your personal projects, work included, and can also write code and manage your
+codebases. In my experience, that last part is something chat-style workspaces
+such as Claude Cowork don't handle well.
+
+It started as my own private system and was cleaned up into a template. The
+rules in the kernel are the ones that survived real use, and the hooks exist
+because advice alone kept getting ignored. It's a work in progress.
+
+## What it is
+
+Personal OS is a Git repository of plain Markdown files, plus a few skills, hooks
+and helper assistants, built on Claude Code. (I say "assistants" from here on;
+most tools call them agents.)
 
 You talk to one assistant. It files what you decide, keeps your tasks and
 projects straight, and thinks problems through with you. Behind it, other
 assistants read your records, research the web or do bulk jobs, each locked into
-only the access it needs.
+only the access it needs. Your project knowledge lives in files you can read, and
+every long task leaves a handoff note, so a fresh session can pick up exactly
+where you stopped.
 
-> ### Built for work and development, not for your personal life
+> ### Built for personal projects, not for personal data
 >
-> This OS is designed to **organise work and development**: projects, designs,
-> decisions, tasks, research and the people involved in them. It is **not** meant
-> to hold personal data.
+> This OS is designed to **organise personal projects and development**, with work
+> as one example: designs, decisions, tasks, research and the people involved in
+> them. It is **not** meant to hold personal data.
 >
 > The assistant is a cloud model. Whenever it reads one of your records, that
 > content travels to the model provider's servers as part of the conversation,
 > and so does anything you type. Treat it like any other cloud AI tool:
 >
-> - Keep to work and development material.
+> - Keep to project and development material.
 > - Don't store passwords, API keys, health, financial or identity details.
 > - Don't put in anything your employer or clients don't allow you to share with
 >   an AI service. Check your provider's data terms and your employer's policy.
@@ -48,9 +64,10 @@ only the access it needs.
 
 ## How it deals with context
 
-This is the part I'm proudest of. None of these ideas is complicated, but
-together they are why a long working relationship with the assistant doesn't
-degrade.
+A long conversation with an assistant tends to blur: details fall out of the
+window and old decisions get quietly contradicted. These are the ideas behind
+how this OS keeps that from happening. None of them is complicated, but together
+they're why a long working relationship with the assistant doesn't degrade.
 
 - **Handoffs are written as you go, not at the end.** Anything that outlives one
   reply (a design, a migration, a learning plan) is a *live thread*. It keeps a
@@ -223,14 +240,9 @@ than straight to `main`, so you can review any change to how the assistant
 behaves before it takes effect. `/debug` opens an audit mode for fixing the OS
 itself, and `/flag` records "that looked wrong" for later.
 
-## A note on how it grew
-
-This started as one person's private system and was cleaned up into a template.
-The rules in the kernel are the ones that survived real use, and the hooks exist
-because advice alone kept getting ignored. It's a work in progress. If
-something here is confusing, wrong, or just annoying, open an issue. I'd rather
-know.
-
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+If something here is confusing, wrong, or just annoying, open an issue. I'd
+rather know.

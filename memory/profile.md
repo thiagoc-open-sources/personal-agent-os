@@ -13,9 +13,9 @@ current — it is the only place the system learns who it is working for.
   others you write in — it replies and records in the language you wrote in>
 - **Timezone:** <an IANA name, such as `Europe/London` or `America/New_York` —
   the session-start hook uses it for the local-time line>
-- **Work areas:** <one line each — the projects and areas of work the assistant
-  should expect to keep records about. Work and development only; no personal
-  data, credentials or sensitive details.>
+- **Projects and areas:** <one line each — the personal projects, and any work,
+  the assistant should expect to keep records about. Project and development
+  material only; no personal data, credentials or sensitive details.>
 
 ## Standing facts
 
