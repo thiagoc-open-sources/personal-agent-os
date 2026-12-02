@@ -285,7 +285,7 @@ def stranded_citations(root):
     **The failure this names happened three times in three days.** A fold moves
     a record to `archive/` and every citation of it from the system — the
     kernel, a door file, a skill — is left pointing at the copy the fold froze.
-    #103, #104 and #105 each repaired one or more by hand, and nothing looked
+    Three separate fixes each repaired one or more by hand, and nothing looked
     for them: the fold turn cannot fix them anyway, because `.claude/` reaches
     `main` only through a pull request. So this reports, and never blocks.
 

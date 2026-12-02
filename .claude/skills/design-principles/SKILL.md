@@ -21,9 +21,9 @@ or on the user's picks, so none of it delegates.
 
 **1. When a fact reverses, sweep for everything that depended on it.** A
 reversed fact does not just correct itself — it invalidates conclusions
-elsewhere, and may already have caused content to be deleted. *"The shop is
-registered in another country"* was false and had already deleted an entire
-tax analysis before anyone noticed. **The sweep is the part people skip.** Search the records, fix
+elsewhere, and may already have caused content to be deleted. *"The supplier
+ships from inside the country"* was false and had already removed a whole
+customs section before anyone noticed. **The sweep is the part people skip.** Search the records, fix
 each dependent, and log the reversal.
 
 *Verifying the claim in the first place is the kernel's job, not this one — a

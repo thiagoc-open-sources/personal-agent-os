@@ -16,7 +16,7 @@ your personal projects, work included, and can also write code and manage your
 codebases. In my experience, that last part is something chat-style workspaces
 such as Claude Cowork don't handle well.
 
-It started as my own private system and was cleaned up into a template
+It started as my own private system and was cleaned up into a template.
 
 ## What it is
 

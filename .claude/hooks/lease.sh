@@ -65,7 +65,7 @@ try:
     # happened to be started. They are the same directory in practice, and
     # a guard that depends on that staying true is an assumption, not a guard:
     # from any other working directory a relative target resolved against the
-    # cwd lands outside the repo and leaves the lease silently. Proved 28 Aug.
+    # cwd lands outside the repo and leaves the lease silently. Proved by test.
     absolute = target if os.path.isabs(target) else os.path.join(root, target)
     rel = os.path.relpath(os.path.abspath(absolute), root)
 except Exception:
