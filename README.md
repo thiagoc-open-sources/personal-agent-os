@@ -16,9 +16,7 @@ your personal projects, work included, and can also write code and manage your
 codebases. In my experience, that last part is something chat-style workspaces
 such as Claude Cowork don't handle well.
 
-It started as my own private system and was cleaned up into a template. The
-rules in the kernel are the ones that survived real use, and the hooks exist
-because advice alone kept getting ignored. It's a work in progress.
+It started as my own private system and was cleaned up into a template
 
 ## What it is
 
@@ -47,11 +45,10 @@ where you stopped.
 > - Don't store passwords, API keys, health, financial or identity details.
 > - Don't put in anything your employer or clients don't allow you to share with
 >   an AI service. Check your provider's data terms and your employer's policy.
-> - Keep your copy of the repository **private**.
 
 ## The idea in three pillars
 
-1. **Memory lives in files, not in chat.** Everything the assistant knows is a
+1. **Memory lives in files** Everything the assistant knows is a
    small Markdown file in your repository. You can read it, search it, review it
    in a pull request and `git log` it. If your laptop dies, you lose a laptop,
    not your project knowledge.
@@ -69,20 +66,19 @@ window and old decisions get quietly contradicted. These are the ideas behind
 how this OS keeps that from happening. None of them is complicated, but together
 they're why a long working relationship with the assistant doesn't degrade.
 
-- **Handoffs are written as you go, not at the end.** Anything that outlives one
+- **Handoffs are written as you go.** Anything that outlives one
   reply (a design, a migration, a learning plan) is a *live thread*. It keeps a
   short "Resuming" note with four things: what's being worked, what's settled,
   the one open question, and how you like to work on this. The note is rewritten
   whenever the work moves, because a session can end or be compacted without
   warning, so the handoff can't wait for a tidy ending. A fresh session reads that
   note and nothing else.
-- **`/clear` is the boundary, not compaction.** Compaction is expensive and
+- **`/clear` is the way** Compaction is expensive and
   lossy. Starting fresh is cheap here, because the state lives in your records.
-  The one thing an empty context can't know is the state of the repository, so a
-  start-up hook reports it: which branch you're on, what's uncommitted, what
-  hasn't been pushed. If a compaction does happen, another hook restates what
-  the session was for and what you actually asked, oldest first. It states facts
-  and never gives instructions.
+  The one thing an empty context can't know is the state of the repository, so i've 
+  created a start-up hook for this that reports: which branch you're on, what's uncommitted,
+  what hasn't been pushed. If a compaction does happen, another hook restates what
+  the session was for and what you actually asked.
 - **No index, no database.** Records carry the words *you* use for them (their
   aliases), and a plain text search finds them. When a search misses a record
   that exists, the missed word is added to that record, so the lookup improves
@@ -92,13 +88,16 @@ they're why a long working relationship with the assistant doesn't degrade.
   reason, move onto the project's permanent record, and the working document goes
   to `archive/`. What you're working on stays small, and the *why* stays
   searchable.
-- **Records are organised by subject, never by event.** A new fact rewrites its
+- **Records are organised by subject** A new fact rewrites its
   entry instead of adding a line to a growing log, and a claim that turned out
-  false is deleted, not struck through. A record that can only grow is how
+  false is deleted. A record that can only grow is how
   context rots.
 - **Replies carry one open thing at a time.** The assistant puts your next action
-  in the reply, and anything else goes in a record. Two unresolved decisions in
-  one message counts as a mistake.
+  in the reply, and anything else goes in a record. 
+  Note: I designed this reply system because I realised that LLMs, after many iterations when the context grows, tend to throw a lot of compressed information
+  and all sorts of questions at you in a single reply. After a certain amount of context, it's hard for an LLM to keep the information digestible.
+  Designing a project with an assistant that throws three or four questions on different subjects at you in every reply can be really exhausting. With this reply 
+  system, the assistant shows you the information and its questions one at a time, in a structured manner.
 
 ## The cast: how the assistants work together
 
@@ -129,8 +128,8 @@ A few rules make this work well:
   two jobs, joined by the main assistant.
 - **Only findings come back.** A helper returns a short result instead of its
   whole working, so your main conversation stays lean.
-- **Delegate the tail, never the floor.** Long reads, research and mechanical
-  sweeps go out. Captures, lookups and anything drawn from your own words stay in
+- **Just delegate it, man** Long reads, research and mechanical
+  sweeps go out to a sub-assistant. Captures, lookups and anything drawn from your own words stay in
   the main session, because that's where fidelity matters.
 - **Background writers take a lease.** Before an assistant starts writing in the
   background, it claims the exact files it owns, and nothing else may write them,
@@ -139,7 +138,7 @@ A few rules make this work well:
 
 ## A day with it
 
-1. You type `/start`. It loads your task list and names any open threads, one
+1. You type anything. It loads your task list and names any open threads, one
    line each, without reading them.
 2. Mid-conversation you say "I'll review the auth PR on Thursday". It becomes a
    task line, with no question asked. If you give a day and a time and have
@@ -156,10 +155,7 @@ A few rules make this work well:
 7. When the migration ships, the design folds into the project's permanent
    record and moves to the archive.
 
-## What's enforced, and what's only advice
-
-I like to be straight about this, because a rule that calls itself hard but has
-nothing that can refuse is just a suggestion with a loud voice.
+## What's enforced, and what's only "advice" (prose commands)
 
 **Enforced by hooks and settings:**
 
@@ -235,9 +231,7 @@ bash .claude/checks/hooks-refuse.sh
 ## Make it yours
 
 Everything is a file you can change. The kernel, the skills and the hooks all
-live in the repo, and the system's own files go through a pull request rather
-than straight to `main`, so you can review any change to how the assistant
-behaves before it takes effect. `/debug` opens an audit mode for fixing the OS
+live in the repo. `/debug` opens an audit mode for fixing the OS
 itself, and `/flag` records "that looked wrong" for later.
 
 ## License
