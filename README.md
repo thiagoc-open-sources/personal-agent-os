@@ -247,5 +247,5 @@ itself, and `/flag` records "that looked wrong" for later.
 
 Apache-2.0. See [LICENSE](LICENSE).
 
-If something here is confusing, wrong, or just annoying, open an issue. I'd
-rather know.
+If something in here is confusing or wrong, open an issue. I'd
+like to know.
